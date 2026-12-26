@@ -1,0 +1,22 @@
+query RunInput($withLines: Boolean! = true) {
+  cart {
+    lines @include(if: $withLines) {
+      id
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          a: metafield(key: "a") { value }
+          b: metafield(key: "b") { value }
+          c: metafield(key: "c") { value }
+          d: metafield(key: "d") { value }
+          e: metafield(key: "e") { value }
+          f: metafield(key: "f") { value }
+          g: metafield(key: "g") { value }
+          h: metafield(key: "h") { value }
+          i: metafield(key: "i") { value }
+          j: metafield(key: "j") { value }
+        }
+      }
+    }
+  }
+}

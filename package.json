@@ -1,0 +1,104 @@
+{
+  "name": "shopify-function-tester",
+  "version": "0.1.0",
+  "description": "Catch the Shopify Function failures your tests miss: instruction limits, query cost and rejected input queries. For Vitest and Jest.",
+  "keywords": [
+    "shopify",
+    "shopify-functions",
+    "testing",
+    "vitest",
+    "jest",
+    "wasm",
+    "discounts",
+    "cart-transform",
+    "checkout-validation"
+  ],
+  "license": "MIT",
+  "author": "Rabin",
+  "homepage": "https://github.com/Rabin-p/shopify-function-tester#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rabin-p/shopify-function-tester.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rabin-p/shopify-function-tester/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/esm/vitest.js",
+    "./dist/esm/jest.js",
+    "./dist/cjs/jest.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "shopify-function-tester": "dist/esm/cli.js"
+  },
+  "main": "./dist/cjs/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./vitest": {
+      "types": "./dist/esm/vitest.d.ts",
+      "default": "./dist/esm/vitest.js"
+    },
+    "./jest": {
+      "import": {
+        "types": "./dist/esm/jest.d.ts",
+        "default": "./dist/esm/jest.js"
+      },
+      "require": {
+        "types": "./dist/cjs/jest.d.ts",
+        "default": "./dist/cjs/jest.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/mark-cjs.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:jest": "jest --config jest.config.cjs",
+    "verify": "npm run build && npm run typecheck && npm run test && npm run test:jest",
+    "prepublishOnly": "npm run verify"
+  },
+  "dependencies": {
+    "graphql": "^16.11.0",
+    "smol-toml": "^1.9.1"
+  },
+  "peerDependencies": {
+    "jest": ">=29",
+    "vitest": ">=3.2"
+  },
+  "peerDependenciesMeta": {
+    "jest": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "@types/node": "^26.6.12",
+    "expect": "^30.5.2",
+    "jest": "^30.5.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

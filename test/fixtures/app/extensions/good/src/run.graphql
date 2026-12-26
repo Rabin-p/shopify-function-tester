@@ -1,0 +1,21 @@
+# The worked example from Shopify's docs, which gives its cost as 8.
+query RunInput($customerTag: String! = "VIP") {
+  cart {
+    lines {
+      id
+      quantity
+    }
+    buyerIdentity {
+      customer {
+        hasTags(tags: [$customerTag]) {
+          hasTag
+        }
+      }
+    }
+  }
+  discount {
+    metafield(namespace: "$app:example", key: "function-configuration") {
+      jsonValue
+    }
+  }
+}

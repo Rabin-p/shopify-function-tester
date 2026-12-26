@@ -1,0 +1,113 @@
+# A small stand-in for the schema that `shopify app function schema` creates.
+schema {
+  query: Input
+  mutation: MutationRoot
+}
+
+directive @restrictTarget(only: [String!]!) on FIELD_DEFINITION
+directive @scaleLimits(rate: Float!) on FIELD_DEFINITION
+directive @oneOf on INPUT_OBJECT
+
+scalar Decimal
+scalar JSON
+
+type Input {
+  cart: Cart!
+  discount: Discount!
+  metaobject(handle: String): Metaobject
+  metaobjects(type: String!): [Metaobject!]!
+  fetchResult: String @restrictTarget(only: ["cart.other.run"])
+}
+
+type Cart {
+  buyerIdentity: BuyerIdentity
+  deliveryGroups: [DeliveryGroup!]!
+  lines: [CartLine!]! @scaleLimits(rate: 0.005)
+}
+
+type DeliveryGroup {
+  id: ID!
+  cartLines: [CartLine!]! @scaleLimits(rate: 0.005)
+}
+
+type BuyerIdentity {
+  customer: Customer
+}
+
+type Customer {
+  hasAnyTag(tags: [String!]! = []): Boolean!
+  hasTags(tags: [String!]! = []): [HasTagResponse!]!
+}
+
+type HasTagResponse {
+  hasTag: Boolean!
+  tag: String!
+}
+
+type CartLine {
+  id: ID!
+  quantity: Int!
+  cost: Money!
+  merchandise: Merchandise!
+}
+
+type Money {
+  amount: Decimal!
+  currencyCode: CurrencyCode!
+}
+
+enum CurrencyCode {
+  CAD
+  USD
+}
+
+union Merchandise = CustomProduct | ProductVariant
+
+type CustomProduct {
+  title: String!
+}
+
+type ProductVariant {
+  id: ID!
+  sku: String
+  metafield(namespace: String, key: String!): Metafield
+}
+
+type Discount {
+  metafield(namespace: String, key: String!): Metafield
+}
+
+type Metafield {
+  jsonValue: JSON!
+  value: String!
+}
+
+type Metaobject {
+  handle: String!
+  field(key: String!): MetaobjectField
+}
+
+type MetaobjectField {
+  value: String
+}
+
+type MutationRoot {
+  """
+  Handles the Function result for the cart.lines.discounts.generate.run target.
+  """
+  cartLinesDiscountsGenerateRun(result: RunResult!): Boolean
+}
+
+input RunResult {
+  operations: [Operation!]!
+}
+
+input Operation @oneOf {
+  addDiscount: AddDiscount
+  removeDiscount: ID
+}
+
+input AddDiscount {
+  percentage: Decimal!
+  message: String
+}
