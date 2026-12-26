@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Rabin-p/shopify-function-tester/actions/workflows/ci.yml/badge.svg)](https://github.com/Rabin-p/shopify-function-tester/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/shopify-function-tester)](https://www.npmjs.com/package/shopify-function-tester)
+[![npm downloads](https://img.shields.io/npm/dm/shopify-function-tester)](https://www.npmjs.com/package/shopify-function-tester)
+[![jsDelivr hits](https://img.shields.io/jsdelivr/npm/hm/shopify-function-tester)](https://www.jsdelivr.com/package/npm/shopify-function-tester)
 [![Release](https://img.shields.io/github/v/release/Rabin-p/shopify-function-tester)](https://github.com/Rabin-p/shopify-function-tester/releases)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Vitest](https://img.shields.io/badge/Vitest-%E2%89%A53.2-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev)
@@ -24,7 +26,10 @@ Shopify would stop this run. It used:
 No setup, and no tests needed. From your app's folder:
 
 ```bash
-npx shopify-function-tester check
+npx shopify-function-tester check        # npm
+bunx shopify-function-tester check       # bun
+pnpm dlx shopify-function-tester check   # pnpm
+yarn dlx shopify-function-tester check   # Yarn 2 or later
 ```
 
 ```
@@ -49,7 +54,10 @@ It exits with 1 when it finds a problem, so it works as a CI step. Add `--json` 
 ## Test your function
 
 ```bash
-npm install --save-dev shopify-function-tester
+npm install --save-dev shopify-function-tester   # npm
+bun add --dev shopify-function-tester            # bun
+pnpm add --save-dev shopify-function-tester      # pnpm
+yarn add --dev shopify-function-tester           # Yarn
 ```
 
 You need Node 22 or later and [Shopify CLI](https://shopify.dev/docs/api/shopify-cli), which builds the function and provides the runner. Functions in any language work, because the tests run the compiled Wasm.
@@ -105,6 +113,21 @@ test.each(fixtures)("$name", async ({ target, input, expectedOutput }) => {
 ```
 
 You can also list `shopify-function-tester/jest` in `setupFilesAfterEnv`.
+
+### Bun's test runner
+
+```ts
+import { expect } from "bun:test";
+import { matchers } from "shopify-function-tester";
+
+expect.extend(matchers);
+```
+
+### Yarn
+
+- Yarn 4 refuses packages published in the last 24 hours by default, so a new release may take a day to install.
+- With Plug'n'Play, TypeScript and `@jest/globals`, also run `yarn add --dev expect` to get the matcher types.
+- Vitest 5 needs `vite`, which Yarn doesn't add for you: `yarn add --dev vite`.
 
 ## Matchers
 

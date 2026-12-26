@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Fixed matcher types for `@jest/globals` in Yarn Plug'n'Play. Install `expect` alongside Jest to use them.
+- Added install commands for bun, pnpm and Yarn to the README.
+
 ## 0.1.0
 
 First release.
