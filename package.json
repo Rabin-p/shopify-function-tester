@@ -1,6 +1,6 @@
 {
   "name": "shopify-function-tester",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Catch the Shopify Function failures your tests miss: instruction limits, query cost and rejected input queries. For Vitest and Jest.",
   "keywords": [
     "shopify",

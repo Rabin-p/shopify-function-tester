@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Releases are now published to npm from GitHub Actions, with provenance.
+
 ## 0.1.1
 
 - Fixed matcher types for `@jest/globals` in Yarn Plug'n'Play. Install `expect` alongside Jest to use them.

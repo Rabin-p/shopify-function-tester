@@ -3,7 +3,6 @@
 [![CI](https://github.com/Rabin-p/shopify-function-tester/actions/workflows/ci.yml/badge.svg)](https://github.com/Rabin-p/shopify-function-tester/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/shopify-function-tester)](https://www.npmjs.com/package/shopify-function-tester)
 [![npm downloads](https://img.shields.io/npm/dm/shopify-function-tester)](https://www.npmjs.com/package/shopify-function-tester)
-[![jsDelivr hits](https://img.shields.io/jsdelivr/npm/hm/shopify-function-tester)](https://www.jsdelivr.com/package/npm/shopify-function-tester)
 [![Release](https://img.shields.io/github/v/release/Rabin-p/shopify-function-tester)](https://github.com/Rabin-p/shopify-function-tester/releases)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Vitest](https://img.shields.io/badge/Vitest-%E2%89%A53.2-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev)
